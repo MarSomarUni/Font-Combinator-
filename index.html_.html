@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Font Combinator Premium</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+
+  <!-- Google Fonts (Carga masiva optimizada) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@400;600;700&family=Libre+Baskerville:wght@400;700&family=DM+Serif+Display&family=Lora:wght@400;600;700&family=Prata&family=Cinzel:wght@400;700&family=Bodoni+Moda:wght@400;700&family=Abril+Fatface&family=Spectral:wght@400;700&family=Merriweather:wght@400;700&family=Arvo:wght@400;700&family=Vollkorn:wght@400;700&family=EB+Garamond:wght@400;700&family=Cardo:wght@400;700&family=Bitter:wght@400;700&family=Domine:wght@400;700&family=Newsreader:wght@400;700&family=Old+Standard+TT:wght@400;700&family=Inter:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Poppins:wght@400;600;700&family=Raleway:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Manrope:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&family=Sora:wght@400;600;700&family=Outfit:wght@400;600;700&family=Urbanist:wght@400;600;700&family=Red+Hat+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&family=DM+Sans:wght@400;600;700&family=Work+Sans:wght@400;600;700&family=Figtree:wght@400;600;700&family=Lexend:wght@400;600;700&family=Cabin:wght@400;600;700&family=Mulish:wght@400;600;700&family=Karla:wght@400;600;700&family=Quicksand:wght@400;600;700&family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(16px);
+    }
+    .dark .glass {
+      background: rgba(255,255,255,0.05);
+    }
+    html:not(.dark) .glass {
+      background: rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center px-6 py-10 bg-white text-black dark:bg-black dark:text-white">
+
+  <!-- Botón modo -->
+  <div class="absolute top-6 right-6">
+    <button onclick="toggleMode()" class="border px-4 py-2 rounded-xl transition hover:scale-105">
+      Cambiar modo
+    </button>
+  </div>
+
+  <h1 class="text-3xl md:text-4xl font-bold mb-10 tracking-wide text-center">
+    Font Combinator
+  </h1>
+
+  <!-- BLOQUE 1 -->
+  <div class="w-full max-w-5xl glass rounded-3xl shadow-2xl p-8 mb-10">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b border-gray-400 dark:border-gray-700 opacity-70">
+          <th class="py-3">Título</th>
+          <th class="py-3">Subtítulo</th>
+          <th class="py-3">Cuerpo</th>
+        </tr>
+      </thead>
+      <tbody id="fontTable"></tbody>
+    </table>
+
+    <div class="flex flex-wrap justify-center gap-4 mt-8">
+      <button onclick="generateCombination()" class="bg-black text-white dark:bg-white dark:text-black px-6 py-2 rounded-xl font-semibold hover:scale-105 transition">
+        Generar combinación
+      </button>
+
+      <button onclick="editText('title')" class="border px-5 py-2 rounded-xl transition hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black">
+        Introduzca texto título
+      </button>
+
+      <button onclick="editText('subtitle')" class="border px-5 py-2 rounded-xl transition hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black">
+        Introduzca texto subtítulo
+      </button>
+
+      <button onclick="editText('body')" class="border px-5 py-2 rounded-xl transition hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black">
+        Introduzca texto cuerpo
+      </button>
+    </div>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="w-full max-w-4xl glass rounded-3xl shadow-2xl p-10">
+    <h2 id="previewTitle" class="text-4xl mb-4">El Patito feo</h2>
+    <h3 id="previewSubtitle" class="text-xl mb-6 opacity-80">Cuento clásico de Hans Christian Andersen</h3>
+    <p id="previewBody" class="text-base leading-relaxed whitespace-pre-line opacity-90">
+En la granja había un gran alboroto: los polluelos de Mamá Pata estaban rompiendo el cascarón.
+
+Uno a uno, comenzaron a salir. Mamá Pata estaba tan emocionada con sus adorables patitos que no notó que uno de sus huevos permanecía intacto.
+
+A las pocas horas, el último huevo comenzó a romperse. Todos esperaban conocer al pequeño que tardaba en nacer.
+    </p>
+  </div>
+
+<script>
+
+const serifFonts = [
+"Playfair Display","Cormorant Garamond","Libre Baskerville","DM Serif Display",
+"Lora","Prata","Cinzel","Bodoni Moda","Abril Fatface","Spectral",
+"Merriweather","Arvo","Vollkorn","EB Garamond","Cardo","Bitter",
+"Domine","Newsreader","Old Standard TT"
+];
+
+const sansFonts = [
+"Inter","Montserrat","Poppins","Raleway","Source Sans 3","Manrope",
+"Plus Jakarta Sans","Space Grotesk","Sora","Outfit","Urbanist",
+"Red Hat Display","IBM Plex Sans","DM Sans","Work Sans","Figtree",
+"Lexend","Cabin","Mulish","Karla","Quicksand","Exo 2"
+];
+
+let lastCombination = "";
+
+function randomItem(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function generateCombination() {
+
+  let titleFont;
+  if (Math.random() < 0.7) {
+    titleFont = randomItem(serifFonts);
+  } else {
+    titleFont = randomItem(sansFonts);
+  }
+
+  let subtitleFont = randomItem(sansFonts);
+  let bodyFont = randomItem(sansFonts);
+
+  while (bodyFont === subtitleFont) {
+    bodyFont = randomItem(sansFonts);
+  }
+
+  const comboKey = titleFont + subtitleFont + bodyFont;
+  if (comboKey === lastCombination) {
+    generateCombination();
+    return;
+  }
+
+  lastCombination = comboKey;
+
+  const table = document.getElementById("fontTable");
+  table.innerHTML = `
+    <tr class="border-b border-gray-300 dark:border-gray-700">
+      <td class="py-6 text-2xl" style="font-family:'${titleFont}'">${titleFont}</td>
+      <td class="py-6 text-xl" style="font-family:'${subtitleFont}'">${subtitleFont}</td>
+      <td class="py-6 text-base" style="font-family:'${bodyFont}'">${bodyFont}</td>
+    </tr>
+  `;
+
+  document.getElementById("previewTitle").style.fontFamily = `'${titleFont}'`;
+  document.getElementById("previewSubtitle").style.fontFamily = `'${subtitleFont}'`;
+  document.getElementById("previewBody").style.fontFamily = `'${bodyFont}'`;
+}
+
+function editText(type) {
+  const newText = prompt("Introduce tu texto:");
+  if (!newText) return;
+
+  if (type === "title") document.getElementById("previewTitle").innerText = newText;
+  if (type === "subtitle") document.getElementById("previewSubtitle").innerText = newText;
+  if (type === "body") document.getElementById("previewBody").innerText = newText;
+}
+
+function toggleMode() {
+  document.documentElement.classList.toggle("dark");
+}
+
+window.onload = generateCombination;
+
+</script>
+
+</body>
+</html>
